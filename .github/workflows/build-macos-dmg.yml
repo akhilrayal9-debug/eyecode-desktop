@@ -9,6 +9,8 @@ on:
 jobs:
   build-macos:
     runs-on: macos-latest
+    env:
+      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,7 +35,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload DMG to GitHub Release v0.1.0
-        if: ${{ secrets.RELEASE_TOKEN != '' }}
+        if: env.RELEASE_TOKEN != ''
         uses: softprops/action-gh-release@v2
         with:
           repository: akhilrayal9-debug/eyecode-releases
