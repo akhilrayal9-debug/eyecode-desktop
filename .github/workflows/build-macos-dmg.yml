@@ -1,0 +1,43 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build macOS Universal DMG
+        run: npx electron-builder --mac --universal --config.mac.artifactName="Eyecode-mac-universal.dmg"
+
+      - name: Upload DMG as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Eyecode-mac-universal.dmg
+          path: release-build/Eyecode-mac-universal.dmg
+          if-no-files-found: error
+
+      - name: Upload DMG to GitHub Release v0.1.0
+        if: ${{ secrets.RELEASE_TOKEN != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: akhilrayal9-debug/eyecode-releases
+          tag_name: v0.1.0
+          files: release-build/Eyecode-mac-universal.dmg
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}

@@ -1,0 +1,44 @@
+{
+  "name": "eyecode",
+  "version": "1.0.0",
+  "description": "Eyecode Desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "sh.eyecode.desktop",
+    "productName": "Eyecode",
+    "directories": {
+      "output": "release-build"
+    },
+    "files": [
+      "main.js",
+      "app.html",
+      "index.html",
+      "assets/**/*",
+      "brand/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "EyecodeUserSetup-x64.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
