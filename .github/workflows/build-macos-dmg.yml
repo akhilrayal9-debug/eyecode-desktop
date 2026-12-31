@@ -11,6 +11,7 @@ jobs:
     runs-on: macos-latest
     env:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+      CSC_IDENTITY_AUTO_DISCOVERY: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
